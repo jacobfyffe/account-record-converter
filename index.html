@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Record Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <header>
+      <div class="header-tag">SYSTEM MIGRATION UTILITY</div>
+      <h1>Account Record<br><span>Converter</span></h1>
+      <p class="subtitle">Transforms semicolon-delimited records to CSV format for the new accounting system.</p>
+    </header>
+
+    <main>
+
+      <div class="format-legend">
+        <div class="legend-item">
+          <span class="badge old">LEGACY</span>
+          <code>field1;field2;field3</code>
+        </div>
+        <div class="legend-arrow">→</div>
+        <div class="legend-item">
+          <span class="badge new">NEW</span>
+          <code>field1,field2,"field, with comma"</code>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <label for="inputRecord">
+            <span class="label-number">01</span>
+            <span class="label-text">INPUT - Paste legacy semicolon record</span>
+          </label>
+          <textarea
+            id="inputRecord"
+            placeholder="e.g.  01963;Shearer, Jessica;Williamsburg, KY;40769;4200;1300;19.63;-42"
+            spellcheck="false"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="convert-row">
+          <button id="convertBtn" onclick="convertRecord()">
+            <span class="btn-icon">⇄</span>
+            <span>Convert Record</span>
+          </button>
+          <button id="clearBtn" class="btn-secondary" onclick="clearAll()">Clear</button>
+        </div>
+
+        <div class="card-section output-section">
+          <label for="outputRecord">
+            <span class="label-number">02</span>
+            <span class="label-text">OUTPUT - Converted CSV record</span>
+          </label>
+          <div class="output-wrapper">
+            <textarea
+              id="outputRecord"
+              placeholder="Converted record will appear here..."
+              readonly
+              rows="3"
+            ></textarea>
+            <button class="copy-btn" id="copyBtn" onclick="copyOutput()" title="Copy to clipboard">
+              Copy
+            </button>
+          </div>
+          <div id="statusMsg" class="status-msg"></div>
+        </div>
+      </div>
+
+      <div class="sample-section">
+        <h2>Sample Records <span class="hint">- click any to load</span></h2>
+        <div class="samples-grid" id="samplesGrid"></div>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Jacob Fyffe. Account record migration utility.</p>
+    </footer>
+
+  </div>
+
+  <script src="converter.js"></script>
+</body>
+</html>
